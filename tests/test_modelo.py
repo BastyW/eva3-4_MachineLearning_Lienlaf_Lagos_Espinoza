@@ -53,13 +53,19 @@ def test_preprocesamiento_imagenet():
 
 
 def test_inferencia_coincide_con_lo_esperado(clf, esperado):
-    """Prueba de regresión: el artefacto entrega las mismas clases que al publicarlo."""
+    """Prueba de regresión: el artefacto entrega las mismas clases que al publicarlo.
+
+    La clase debe coincidir exactamente. La confianza se compara con tolerancia de 0,02
+    porque ONNX Runtime ejecuta el modelo INT8 con instrucciones distintas según la CPU
+    (por ejemplo, con o sin AVX-512 VNNI): en un runner de GitHub la confianza de un ejemplo
+    fue 0,9829 frente a 0,9871 en el equipo de desarrollo (Ryzen 5 7600X), con la misma clase.
+    """
     assert esperado["modelo_version"] == clf.version
     for e in esperado["imagenes"]:
         with Image.open(EJEMPLOS / "validas" / e["archivo"]) as im:
             r = clf.predict(im)
         assert r["clase"] == e["clase_predicha"], e["archivo"]
-        assert abs(r["confianza"] - e["confianza"]) < 1e-3
+        assert abs(r["confianza"] - e["confianza"]) < 0.02, e["archivo"]
         assert 0 <= r["confianza"] <= 1
         assert sum(t["probabilidad"] for t in r["top"]) <= 1.0001
 
