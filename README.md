@@ -370,6 +370,10 @@ Tomato healthy con confianza 0,85 y se marca para revisión humana), 4 de 4 inv�
    válida y una inválida que debe devolver 422).
 4. Guarda como artefacto `evidencia-ci` el reporte JUnit, las dependencias instaladas y las respuestas.
 
+Evidencia: ejecución exitosa del commit `c4f844c`
+(https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/actions/runs/48186029576),
+con captura en `outputs/servicio/capturas/19_ci_ejecucion_exitosa.png`.
+
 ### 10.9 Reproducir la optimización (pasos 07 a 10)
 
 Requiere el entorno de la sección 2, los datos y `outputs/models/mobilenetv2_ft_best.pt`.
