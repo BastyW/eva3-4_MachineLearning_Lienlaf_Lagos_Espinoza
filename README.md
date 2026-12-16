@@ -1,6 +1,6 @@
 # Diagnóstico de enfermedades en hojas (PlantVillage) · Evaluaciones 3 y 4
 
-[![CI](https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/actions/workflows/ci.yml/badge.svg)](https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/actions/workflows/ci.yml)
+[![CI](https://github.com/BastyW/eva3-4_MachineLearning_Lienlaf_Lagos_Espinoza/actions/workflows/ci.yml/badge.svg)](https://github.com/BastyW/eva3-4_MachineLearning_Lienlaf_Lagos_Espinoza/actions/workflows/ci.yml)
 
 **Asignatura:** Machine Learning (INACAP), Unidades 3 y 4
 **Equipo:** Bastián Lienlaf, Eliazar Lagos, Juan Espinoza
@@ -202,7 +202,7 @@ Resultados e interpretación en la sección 6.4 del informe.
 | Diagrama de arquitectura | `outputs/figures/14_arquitectura.png` (generado por `docs/arquitectura.py`) |
 
 Versión entregada: último commit de la rama `main`
-(https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/tree/main), con el
+(https://github.com/BastyW/eva3-4_MachineLearning_Lienlaf_Lagos_Espinoza/tree/main), con el
 modelo publicado `modelos/1.0.0/`.
 
 ### 10.2 Estructura añadida
@@ -238,8 +238,8 @@ El servicio solo necesita `requirements-servicio.txt` (ONNX Runtime, NumPy, Pill
 Uvicorn): no requiere PyTorch, GPU ni el dataset. Probado en Windows 11 y Ubuntu (CI) con Python 3.13.
 
 ```powershell
-git clone https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza.git
-cd eva3_MachineLearning_Lienlaf_Lagos_Espinoza
+git clone https://github.com/BastyW/eva3-4_MachineLearning_Lienlaf_Lagos_Espinoza.git
+cd eva3-4_MachineLearning_Lienlaf_Lagos_Espinoza
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-servicio.txt -r requirements-dev.txt
 ```
@@ -371,7 +371,7 @@ Tomato healthy con confianza 0,85 y se marca para revisión humana), 4 de 4 inv�
 4. Guarda como artefacto `evidencia-ci` el reporte JUnit, las dependencias instaladas y las respuestas.
 
 Evidencia: ejecución exitosa del commit `c4f844c`
-(https://github.com/BastyW/eva3_MachineLearning_Lienlaf_Lagos_Espinoza/actions/runs/48186029576),
+(https://github.com/BastyW/eva3-4_MachineLearning_Lienlaf_Lagos_Espinoza/actions/runs/48186029576),
 con captura en `outputs/servicio/capturas/19_ci_ejecucion_exitosa.png`.
 
 ### 10.9 Reproducir la optimización (pasos 07 a 10)
