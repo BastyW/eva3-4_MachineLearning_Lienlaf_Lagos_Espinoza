@@ -443,7 +443,7 @@ reiniciar; para revertir código, `git revert` del commit problemático (o `git 
 * ONNX (https://onnx.ai) y ONNX Runtime, incluida su guía de cuantización
   (https://onnxruntime.ai/docs/performance/model-optimizations/quantization.html).
 * PyTorch: `torch.onnx.export` y `torch.nn.utils.prune` (https://pytorch.org/docs/stable/).
-* FastAPI (https://fastapi.tiangolo.com), Uvicorn (https://www.uvicorn.org), Pillow,
+* FastAPI (https://fastapi.tiangolo.com), Uvicorn (https://uvicorn.dev), Pillow,
   pytest, httpx, psutil, GitHub Actions.
 
 ### 10.14 Contribución del equipo (Evaluación 4)
