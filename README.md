@@ -431,11 +431,14 @@ reiniciar; para revertir código, `git revert` del commit problemático (o `git 
 * Las latencias se midieron en un único equipo (Ryzen 5 7600X); en otro hardware cambian.
 * La cuantización INT8 estática cambia 17 de 8.151 predicciones respecto del modelo original
   (coincidencia de 99,79 %).
-* Con el modelo INT8, la confianza puede variar levemente según la CPU, porque ONNX Runtime usa
-  instrucciones distintas según el procesador (por ejemplo, con o sin AVX-512 VNNI). En un runner
-  de GitHub un ejemplo dio 0,9829
-  frente a 0,9871 en el equipo de desarrollo, con la misma clase. Por eso la prueba de regresión
-  exige la misma clase y tolera 0,02 en la confianza.
+* La salida del modelo INT8 depende de la CPU. El modelo es U8S8 (activaciones `QUInt8`, pesos
+  `QInt8`) y, en procesadores x86 sin AVX-512 VNNI, ONNX Runtime usa una instrucción que puede
+  saturar (guía de cuantización de ONNX Runtime). Las métricas se midieron en un Ryzen 5 7600X, que
+  tiene VNNI. En runners de GitHub, con la misma clase, un ejemplo claro dio 0,9829 frente a 0,9871
+  y el caso difícil 09 dio 0,6402 frente a 0,8492. Por eso la prueba de regresión exige la misma
+  clase y la misma decisión de revisión humana, y compara la confianza (tolerancia 0,02) solo en
+  los ejemplos claros. Antes de instalar en otro equipo hay que repetir las pruebas allí; una
+  versión futura debería volver a cuantizar con `reduce_range` o con U8U8, que no saturan.
 * El servicio es un prototipo de un solo proceso, sin HTTPS propio ni límite de solicitudes por cliente.
 
 ### 10.13 Fuentes adicionales (Evaluación 4)

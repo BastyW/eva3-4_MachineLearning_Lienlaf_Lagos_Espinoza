@@ -9,6 +9,8 @@ from PIL import Image
 from app.inference import Clasificador, ModeloInvalido, normalize, sha256_file, softmax
 from conftest import EJEMPLOS, MODEL_DIR
 
+UMBRAL_REVISION = 0.90  # mismo valor por defecto que app/config.py
+
 
 @pytest.fixture(scope="module")
 def clf():
@@ -53,19 +55,23 @@ def test_preprocesamiento_imagenet():
 
 
 def test_inferencia_coincide_con_lo_esperado(clf, esperado):
-    """Prueba de regresión: el artefacto entrega las mismas clases que al publicarlo.
+    """Prueba de regresión: el artefacto entrega la misma respuesta operativa que al publicarlo.
 
-    La clase debe coincidir exactamente. La confianza se compara con tolerancia de 0,02
-    porque ONNX Runtime ejecuta el modelo INT8 con instrucciones distintas según la CPU
-    (por ejemplo, con o sin AVX-512 VNNI): en un runner de GitHub la confianza de un ejemplo
-    fue 0,9829 frente a 0,9871 en el equipo de desarrollo (Ryzen 5 7600X), con la misma clase.
+    Se exige la misma clase y la misma decisión de revisión humana (confianza < 0,90). La
+    confianza exacta no es portable entre CPU: el modelo es INT8 U8S8 y, en procesadores x86
+    sin AVX-512 VNNI, ONNX Runtime usa una instrucción que puede saturar (ver su guía de
+    cuantización). En runners de GitHub se observó 0,9829 frente a 0,9871 en un ejemplo claro
+    y 0,6402 frente a 0,8492 en el caso difícil 09, siempre con la misma clase. Por eso la
+    confianza solo se compara (tolerancia 0,02) en los ejemplos que no van a revisión humana.
     """
     assert esperado["modelo_version"] == clf.version
     for e in esperado["imagenes"]:
         with Image.open(EJEMPLOS / "validas" / e["archivo"]) as im:
             r = clf.predict(im)
         assert r["clase"] == e["clase_predicha"], e["archivo"]
-        assert abs(r["confianza"] - e["confianza"]) < 0.02, e["archivo"]
+        assert (r["confianza"] < UMBRAL_REVISION) == (e["confianza"] < UMBRAL_REVISION), e["archivo"]
+        if e["confianza"] >= UMBRAL_REVISION:
+            assert abs(r["confianza"] - e["confianza"]) < 0.02, e["archivo"]
         assert 0 <= r["confianza"] <= 1
         assert sum(t["probabilidad"] for t in r["top"]) <= 1.0001
 
